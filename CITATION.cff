@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Dynamic Theory: the gravitational and particle sectors"
+authors:
+  - family-names: Steele
+    given-names: Douglas
+    orcid: "https://orcid.org/0000-0002-9822-8753"
+repository-code: "https://github.com/dsteele3141/Dynamic-Theory-GR-SM"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Recovery of the Gravitational and Particle Sectors in Dynamic Theory"
+  authors:
+    - family-names: Steele
+      given-names: Douglas
+      orcid: "https://orcid.org/0000-0002-9822-8753"
+  journal: "Preprints.org"
+  year: 2026
+  doi: "10.20944/preprints202611.0932.v2"
+  url: "https://doi.org/10.20944/preprints202611.0932.v2"

@@ -1,8 +1,8 @@
 # Dynamic Theory: the gravitational and particle sectors
 
-Code accompanying the manuscript *Recovery of the gravitational and particle
-sectors in Dynamic Theory*. It contains only the derivations
-and checks that the manuscript relies on.
+Code accompanying the paper *Recovery of the Gravitational and Particle Sectors in Dynamic Theory*,
+D. Steele, Preprints.org (2026), https://doi.org/10.20944/preprints202611.0932.v2.
+It contains only the derivations and checks that the paper relies on.
 
 ## How to read this
 
