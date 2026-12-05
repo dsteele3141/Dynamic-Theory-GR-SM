@@ -43,7 +43,7 @@ pinned in `lake-manifest.json`.
 git clone https://github.com/dsteele3141/Dynamic-Theory-GR-SM.git
 cd Dynamic-Theory-GR-SM
 lake exe cache get                  # prebuilt Mathlib (otherwise lake build compiles it, for hours)
-lake build                          # all Lean modules; Physlib compiles from source (~1 h first time)
+lake build                          # all Lean modules; compiles only the Physlib files used (~1 min)
 lake env lean AxiomCheck.lean       # axiom footprint: 0 sorry, standard axioms only
 ./run_all_sage.sh                   # re-run every Sage script (~30 min), then the linter
 ```
