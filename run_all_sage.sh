@@ -22,5 +22,12 @@ done
 cd "$ROOT" && python3 linter.py > /dev/null
 tail -n 4 linter.out.txt
 grep -q "RESULT: CLEAN" linter.out.txt || fail=1
+# audit toolkit: the paper's input pins, the toolkit's own tests, and the
+# hydrogen SO(4) example (a second derivation; about 20 s)
+echo; echo "audit: input pins";   python3 -m audit lint audit.json | tail -n 1 | grep -q CLEAN && echo "  CLEAN" || { echo "  FAIL"; fail=1; }
+echo "audit: toolkit tests";      python3 -m unittest discover -s audit/tests -t . 2>&1 | tail -n 1
+python3 -m unittest discover -s audit/tests -t . >/dev/null 2>&1 || fail=1
+echo "audit: hydrogen SO(4) example"
+SAGE="$SAGE" python3 -m audit run examples/hydrogen_so4/audit.json || fail=1
 echo "$n scripts run; $([ $fail -eq 0 ] && echo ALL PASS || echo FAILURES ABOVE)"
 exit $fail

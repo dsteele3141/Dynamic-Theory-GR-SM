@@ -1,0 +1,26 @@
+# audit-run script=so4_algebra.sage sha256=125f55cc10b34095d61da77e4d5cb29965e3433272a7a1fdcbe8426b5c1fe472
+========================================================================
+hydrogen_so4/so4_algebra
+========================================================================
+
+[1] Conserved quantities
+  [PASS] [H, L_x] = 0
+  [PASS] [H, A_x] = 0
+  [PASS] [H, A_y] = 0
+  [PASS] [H, A_z] = 0
+  [PASS] control: the unsymmetrised (classical) Runge-Lenz vector commutes with H
+  [PASS] control: A is conserved for -k/r plus a 1/r^2 tail
+
+[2] The so(4) algebra
+  [PASS] [L_x, L_y] = i hbar L_z
+  [PASS] [L_x, A_y] = i hbar A_z
+  [PASS] [L_x, A_x] = 0
+  [PASS] [A_x, A_y] = -2 i hbar m H L_z
+  [PASS] control: [A_x, A_y] = +2 i hbar m H L_z (sign reversed)
+
+[3] The two Casimir relations
+  [PASS] A . L = 0
+  [PASS] A^2 = m^2 k^2 + 2 m H (L^2 + hbar^2)
+  [PASS] control: A^2 = m^2 k^2 + 2 m H L^2 (classical form, no hbar^2)
+
+RESULT: 10 checks and 4 controls passed (hydrogen_so4/so4_algebra)

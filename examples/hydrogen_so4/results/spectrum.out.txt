@@ -1,0 +1,22 @@
+# audit-run script=spectrum.sage sha256=83c79940b6f9357287e727781d25851ecfdb99863316160b55f3e445d0960143
+========================================================================
+hydrogen_so4/spectrum
+========================================================================
+
+[1] so(4) = su(2) + su(2), in the defining representation
+  [PASS] [L_x, L_y] = L_z and [L_x, M_y] = M_z and [M_x, M_y] = L_z (so(4))
+  [PASS] J+ and J- commute
+  [PASS] J+ and J- each close an su(2): [J_x, J_y] = J_z
+
+[2] Energy levels
+  [PASS] E = -m k^2 / (2 hbar^2 n^2) with n = 2j + 1
+  [PASS] control: dropping the quantum hbar^2 term still gives a 1/n^2 spectrum
+
+[3] Degeneracy
+  [PASS] j x j = l = 0..2j, so the level n carries sum (2l+1) = n^2 states
+
+[4] Against measurement
+  [PASS] E_1 = 13.605693 eV: the Rydberg energy 13.605693 eV (CODATA 2018)
+  [PASS] Lyman-alpha (n=2 -> 1, reduced mass) = 121.567 nm (measured 121.567 nm)
+
+RESULT: 7 checks and 1 controls passed (hydrogen_so4/spectrum)

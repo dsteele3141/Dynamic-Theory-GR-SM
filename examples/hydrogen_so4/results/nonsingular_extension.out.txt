@@ -1,0 +1,20 @@
+# audit-run script=nonsingular_extension.sage sha256=effa1af8fda18dd1a80ab3126ea09aabb6d1268566b31a38422b5c35fa9f34a4
+========================================================================
+hydrogen_so4/nonsingular_extension
+========================================================================
+
+[1] The non-singular potential breaks SO(4)
+  [PASS] [H, A_x] f != 0 for V = -k exp(-lambda/r)/r (value 8.059e-02)
+  [PASS] control: the same test state also gives [H, A_x] f != 0 for the pure Coulomb potential
+
+[2] First-order splitting from exact wavefunctions
+  [PASS] V = -k/r + k lambda/r^2 + O(lambda^2)
+  [PASS] radial functions are normalised
+  [PASS] Delta E(n,l) = 2 k lambda / (n^3 (2l+1) a^2) for n = 1, 2, 3
+  [PASS] 2s - 2p splitting = k lambda / (6 a^2) > 0 (2s raised)
+  [PASS] control: the splitting vanishes (degeneracy survives)
+
+[3] Agreement with the exact (Frobenius) treatment in Layer3
+  [PASS] Lt/(n^3(2l+1)) with Lt = 4 lambda Ry/a equals the first-order result
+
+RESULT: 6 checks and 2 controls passed (hydrogen_so4/nonsingular_extension)

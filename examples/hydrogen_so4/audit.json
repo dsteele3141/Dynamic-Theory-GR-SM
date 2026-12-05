@@ -1,0 +1,27 @@
+{
+  "name": "hydrogen SO(4): Pauli's hidden symmetry and the spectrum",
+  "results": "results",
+  "scripts": ["so4_algebra.sage", "spectrum.sage", "nonsingular_extension.sage"],
+  "steps": [
+    {"tag": "H1", "title": "Conservation of $L$ and $A$; the so(4) algebra",
+     "scripts": {"so4_algebra.sage": 14}},
+    {"tag": "H2", "title": "Spectrum and degeneracy; Rydberg and Lyman-$\\alpha$",
+     "scripts": {"spectrum.sage": 8}},
+    {"tag": "H3", "title": "Extension: non-singular potential, $2s$--$2p$ splitting",
+     "scripts": {"nonsingular_extension.sage": 8}}
+  ],
+  "inputs": [
+    {"input": "Momentum, position", "paper": "$p_i=-i\\hbar\\partial_i$",
+     "file": "so4_algebra.sage", "lines": [29, 30], "contains": "-I * hb * diff(u, X[i])",
+     "check": "$[L_x,L_y]=i\\hbar L_z$"},
+    {"input": "Hamiltonian", "paper": "$H=p^2/2m-k/r$",
+     "file": "so4_algebra.sage", "lines": [33, 33], "contains": "- k / r * u",
+     "check": "$[H,L]=0$; Rydberg energy"},
+    {"input": "Runge--Lenz vector", "paper": "$A=\\tfrac12(p\\times L-L\\times p)-mk\\,\\hat r$",
+     "file": "so4_algebra.sage", "lines": [34, 38], "contains": "-m * k * X[i] / r * u",
+     "check": "$[H,A]=0$; classical form fails"},
+    {"input": "Radial functions", "paper": "$R_{nl}$, $n\\le3$",
+     "file": "nonsingular_extension.sage", "lines": [52, 57], "contains": "R = {",
+     "check": "normalisation"}
+  ]
+}

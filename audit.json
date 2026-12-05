@@ -1,0 +1,17 @@
+{
+  "name": "GR-SM derivation record: hand-typed inputs (paper, Table of inputs)",
+  "scripts": [],
+  "inputs": [
+    {"input": "First law", "file": "Layer1/Sage/T1_1-3_integrating_factor.sage", "lines": [88, 88], "contains": "G = (dU_dtau - F_force*xp) / phi_v"},
+    {"input": "Stability form as metric", "file": "Layer1/Sage/T1_6_stability_metric.sage", "lines": [29, 29], "contains": "rhs_17 = f*dq0^2 + h11*dq1^2"},
+    {"input": "Five-dimensional metric and force", "file": "Layer2/Sage/T2_1_5D_minkowski.sage", "lines": [36, 40], "contains": "g[4,4] = -1"},
+    {"input": "x4 and u4", "file": "Layer3/Sage/u4_definition_reconciliation.sage", "lines": [94, 101], "contains": "J = Jmat.det()"},
+    {"input": "Weyl connection", "file": "Layer3/Sage/einstein_from_dt_action.sage", "lines": [163, 163], "contains": "Gw = [[[Gam[k][i][j] + sgn * (d(k, i) * ph[j]"},
+    {"input": "Action", "file": "Layer3/Sage/einstein_from_dt_action.sage", "lines": [492, 492], "contains": "L5 = -(R_sym + av6 * FFs / 4 - 12 * PPs + lam_sym / 2) / (2 * kap5)"},
+    {"input": "Product ansatz", "file": "Layer3/Sage/gr_on_4d_surface.sage", "lines": [114, 116], "contains": "g5[4, 4] = -1"},
+    {"input": "Dirac operator", "file": "Layer3/Sage/weak_chirality_u4.sage", "lines": [76, 76], "contains": "D4 = G[0] * p0 - G[3] * p3 + M * I8"},
+    {"input": "gamma matrices", "file": "Layer3/Sage/noflux_boundary_derivation.sage", "lines": [44, 45], "contains": "g = [B(I2, Z2, Z2, -I2)]"},
+    {"input": "Edge condition", "file": "Layer3/Sage/noflux_boundary_derivation.sage", "lines": [103, 112], "contains": "PL, PR = (I4 - g5) / 2, (I4 + g5) / 2"},
+    {"input": "Mixed action", "file": "Layer3/Sage/partner_stability.sage", "lines": [65, 65], "contains": "Y10 = integrate(contD(M1, k) * zero(M2)"}
+  ]
+}

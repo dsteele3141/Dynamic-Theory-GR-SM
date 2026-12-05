@@ -31,6 +31,11 @@ It contains only the derivations and checks that the paper relies on.
   prints PASS or the script stops. Stored output in `Layer*/sage-results/`.
 - **Lean 4 + Mathlib + Physlib** (`Layer*/Lean/*.lean`): machine-checked theorems.
   `AxiomCheck.lean` reports the axiom footprint of every `DTWilliams` declaration.
+- **audit** (`audit/`): a small, general toolkit for audited derivations: an assertion
+  harness with negative controls, a runner that stores each output with the hash of the
+  script that produced it, and a linter that also checks the paper's file:line pins to the
+  hand-typed inputs (`audit.json`). See `audit/README.md`; a second, independent
+  derivation (hydrogen SO(4)) is in `examples/hydrogen_so4/`.
 
 ## Running
 
@@ -45,7 +50,8 @@ cd Dynamic-Theory-GR-SM
 lake exe cache get                  # prebuilt Mathlib (otherwise lake build compiles it, for hours)
 lake build                          # all Lean modules; compiles only the Physlib files used (~1 min)
 lake env lean AxiomCheck.lean       # axiom footprint: 0 sorry, standard axioms only
-./run_all_sage.sh                   # re-run every Sage script (~30 min), then the linter
+./run_all_sage.sh                   # re-run every Sage script (~30 min), the linter, the
+                                    # input pins, the toolkit tests and the hydrogen example
 ```
 
 `./run_all_sage.sh` overwrites the stored outputs in `Layer*/sage-results/`, so
