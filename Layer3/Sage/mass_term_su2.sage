@@ -43,6 +43,15 @@ Bk = lambda a, b, c, d: block_matrix([[a, b], [c, d]], subdivide=False)
 g = [Bk(I2, Z2, Z2, -I2)] + [Bk(Z2, si, -si, Z2) for si in s]
 g5 = I * g[0] * g[1] * g[2] * g[3]
 I4 = identity_matrix(SR, 4)
+
+# Encoded-input check (2026-12-05): the gamma matrices typed above are a Dirac
+# representation (Clifford algebra), and g5 is the chirality matrix.
+eta4 = diagonal_matrix(SR, [1, -1, -1, -1])
+check(all(g[m] * g[n_] + g[n_] * g[m] == 2 * eta4[m, n_] * I4
+          for m in range(4) for n_ in range(4)),
+      "encoded input: {g^mu, g^nu} = 2 eta^{mu nu}, eta = diag(1,-1,-1,-1)")
+check(g5 * g5 == I4 and all(g5 * gm + gm * g5 == 0 for gm in g),
+      "encoded input: g5^2 = 1 and g5 anticommutes with every g^mu")
 PL, PR = (I4 - g5) / 2, (I4 + g5) / 2
 g4 = I * g5                                          # kappa = +1 block (weak_chirality_u4 [A])
 

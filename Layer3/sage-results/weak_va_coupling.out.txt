@@ -1,6 +1,8 @@
 ==========================================================================
 weak_va_coupling.sage -- V-A form and strength for DT's chiral mode
 ==========================================================================
+  [PASS] encoded input: {g^mu, g^nu} = 2 eta^{mu nu}, eta = diag(1,-1,-1,-1)
+  [PASS] encoded input: g5^2 = 1 and g5 anticommutes with every g^mu
 
 [A] FORM: bilinears of a chiral (left-handed) field
   [PASS] scalar  psibar_L psi_L = 0 (no Dirac mass: the mode is massless)

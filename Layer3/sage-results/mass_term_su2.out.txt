@@ -1,6 +1,8 @@
 ==========================================================================
 mass_term_su2.sage -- DT's 5D mass term vs imported SU(2)_L
 ==========================================================================
+  [PASS] encoded input: {g^mu, g^nu} = 2 eta^{mu nu}, eta = diag(1,-1,-1,-1)
+  [PASS] encoded input: g5^2 = 1 and g5 anticommutes with every g^mu
 
 [A] Both 5D mass sources flip chirality
   [PASS] bulk mass  psibar psi = psibar_L (.) psi_R + h.c. only (no L-L, no R-R part)

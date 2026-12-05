@@ -484,6 +484,20 @@ ok("44 equation with the same normalisation: ell T^(5)_44 = -Lambda/kappa "
    z((ell * T44_5).subs(kp=kap5 / ell) - (-Lm6 / (kap5 / ell) - Tr6 / 2)))
 
 # ==========================================================================
+# [7] Encoded-input check (2026-12-05): the action written once, as printed
+# ==========================================================================
+print("\n[7] The action of the paper (eq:action5) as one expression")
+R_sym, lam_sym = var('R_sym lam_sym')
+# S = -(1/(2 kappa_5)) INT sqrt|g| [ R + (1/4) a F^2 - 12 phi.phi + (1/2) lambda ]
+L5 = -(R_sym + av6 * FFs / 4 - 12 * PPs + lam_sym / 2) / (2 * kap5)
+ok("eq:action5 = gravitational part -R/(2 kappa_5) ([2], prefactor [6]) "
+   "+ vector part Lvec ([6]) + constant part -(lambda/2)/(2 kappa_5) ([5])",
+   z(L5 - (-R_sym / (2 * kap5) + Lvec - (lam_sym / 2) / (2 * kap5))))
+ok("the coefficient 12 is Weyl's (n-1)(n-2) at n = 5 ([1])", (5 - 1) * (5 - 2) == 12)
+ok("mutation: the 4D coefficient 6 in place of 12 does not reproduce the pieces",
+   not z(L5.subs(PPs=PPs / 2) - (-R_sym / (2 * kap5) + Lvec - (lam_sym / 2) / (2 * kap5))))
+
+# ==========================================================================
 # [4] Assembly
 # ==========================================================================
 print("\n[4] Assembly")

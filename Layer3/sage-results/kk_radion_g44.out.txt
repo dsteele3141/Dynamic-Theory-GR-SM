@@ -1,6 +1,7 @@
 ==========================================================================
 kk_radion_g44.sage -- the extra 5D fields g_44 and g_a4 vs PPN gamma
 ==========================================================================
+  [PASS] hand-built Ricci tensor agrees with Sage's, all 25 components
 
 [A] Linearised 5D Einstein tensor with radion Chi and KK vector a
   [PASS] A1: G_00 = 2 lap Psi - lap Chi

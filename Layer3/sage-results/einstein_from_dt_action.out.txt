@@ -15,7 +15,7 @@ einstein_from_dt_action: varying the Report's Eq 67 action
   [PASS] 4D diagonal family (4 free functions of t, x): dL/du = -sqrt|g| G^ab dg_ab/du for every u
   [PASS] mutation: Ricci in place of Einstein (R^ab) fails
   [PASS] 5D diagonal family (5 free functions of t, x): dL/du = -sqrt|g| G^ab dg_ab/du for every u
-    off-diagonal instance: max residual 7.1e-89 against terms of size 14.8
+    off-diagonal instance: max residual 3.9e-89 against terms of size 14.8
   [PASS] 4D with off-diagonal g_tx: identity holds for all five metric functions (explicit instance, 300-bit, 3 points)
     The raw Euler-Lagrange expression contains third and fourth
     derivatives; the identity shows they cancel: the field equations
@@ -71,6 +71,11 @@ einstein_from_dt_action: varying the Report's Eq 67 action
     observed 4D stress and ell a length (S_m = ell^-1 INT dx4 S_m^(4)).
     The surface equation is then G - Lambda g = kappa T with kappa = kappa_5/ell.
   [PASS] 44 equation with the same normalisation: ell T^(5)_44 = -Lambda/kappa - T/2 (kappa = kappa_5/ell)
+
+[7] The action of the paper (eq:action5) as one expression
+  [PASS] eq:action5 = gravitational part -R/(2 kappa_5) ([2], prefactor [6]) + vector part Lvec ([6]) + constant part -(lambda/2)/(2 kappa_5) ([5])
+  [PASS] the coefficient 12 is Weyl's (n-1)(n-2) at n = 5 ([1])
+  [PASS] mutation: the 4D coefficient 6 in place of 12 does not reproduce the pieces
 
 [4] Assembly
     Eq 67, varied in the metric:

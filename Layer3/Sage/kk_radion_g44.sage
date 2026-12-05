@@ -118,6 +118,23 @@ def ricci(g):
     return matrix(SR, n, n, lambda i, j: Ric(i, j))
 
 
+# Encoded-input check (2026-12-05): validate the hand-built Ricci tensor above
+# against Sage's own on an explicit, non-symmetric 5D metric (conventions pinned).
+# (No exp(): this script uses the symbol e, which Maxima would confuse with Euler e.)
+_gv = diagonal_matrix(SR, [1 + x * y**2, -(1 + x**2), -(2 + y**2),
+                           -(1 + x * y)**2, -(3 + x**2 * y**2)])
+_M5 = Manifold(5, 'M5kk', structure='pseudo-Riemannian', signature=-3)
+_C5 = _M5.chart('tt xx yy zz ww')
+_gS = _M5.metric('gkk', signature=-3)
+for _i in range(5):
+    _gS[_i, _i] = _gv[_i, _i].subs({x: _C5[1], y: _C5[2]})
+_RS = _gS.ricci()
+_RH = ricci(_gv)
+ok("hand-built Ricci tensor agrees with Sage's, all 25 components",
+   all(is_zero(_RH[_i, _j] - _RS[_i, _j].expr().subs({_C5[1]: x, _C5[2]: y}))
+       for _i in range(5) for _j in range(5)))
+
+
 # ---------------------------------------------------------------------------
 print("\n[A] Linearised 5D Einstein tensor with radion Chi and KK vector a")
 eta = diagonal_matrix(SR, [1, -1, -1, -1, -1])

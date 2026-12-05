@@ -14,6 +14,8 @@ neutrino_helicity.sage -- spin and helicity of DT's neutrino candidates
   [PASS] and its helicity 0 contradicts the measured -1 (Goldhaber; pi decay)
 
 [C] DT's other candidate: the 5D-Dirac chiral zero mode (u4 = 0 boundary)
+  [PASS] encoded input: {g^mu, g^nu} = 2 eta^{mu nu}, eta = diag(1,-1,-1,-1)
+  [PASS] encoded input: g5^2 = 1 and g5 anticommutes with every g^mu
   [PASS] massless left-chiral solution moving along +z is unique
     neutrino (left-chiral particle): helicity = -1
   [PASS] zero-mode NEUTRINO has helicity -1, as measured (Goldhaber; pi decay)
