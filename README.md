@@ -34,14 +34,24 @@ It contains only the derivations and checks that the paper relies on.
 
 ## Running
 
+Requirements: [elan](https://github.com/leanprover/elan) (it installs the Lean
+version pinned in `lean-toolchain`), SageMath 10.x, Python 3, and about 10 GB of
+disk for the Lean dependencies. Mathlib, Physlib and the other dependencies are
+pinned in `lake-manifest.json`.
+
 ```
-lake build                          # Lean (toolchain pinned in lean-toolchain)
+git clone https://github.com/dsteele3141/Dynamic-Theory-GR-SM.git
+cd Dynamic-Theory-GR-SM
+lake exe cache get                  # prebuilt Mathlib (otherwise lake build compiles it, for hours)
+lake build                          # all Lean modules; Physlib compiles from source (~1 h first time)
 lake env lean AxiomCheck.lean       # axiom footprint: 0 sorry, standard axioms only
-cd Layer1 && sage Sage/<name>.sage > sage-results/<name>.out.txt   # Layer1 scripts
-cd Layer2 && sage Sage/<name>.sage > sage-results/<name>.out.txt   # Layer2 scripts
-cd Layer3 && sage Sage/<name>.sage > sage-results/<name>.out.txt   # Layer3 scripts
-python3 linter.py                   # consistency sweep over all stored outputs
+./run_all_sage.sh                   # re-run every Sage script (~30 min), then the linter
 ```
+
+`./run_all_sage.sh` overwrites the stored outputs in `Layer*/sage-results/`, so
+`git diff` afterwards shows any difference from the published record. To run one
+script: `cd Layer3 && sage Sage/<name>.sage`. `python3 linter.py` alone audits the
+stored outputs without re-running anything.
 
 Assumptions beyond the three laws are tabulated in `ASSUMPTIONS.md`.
 
