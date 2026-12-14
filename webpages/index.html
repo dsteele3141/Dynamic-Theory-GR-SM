@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GR-SM: paper, supplement, explainer, code</title><meta name="claude:search" content="Landing page of a four-level site for a physics paper on recovering general relativity and Standard Model chirality from a five-dimensional thermodynamic geometry. It links the paper, its Supplementary Materials, a plain-language explainer and a map of the Lean and SageMath code, with bar charts of how much each level holds and a diagram of the links that run both ways between them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mut:light-dark(#4a5258,#a9b4b6);--ac:light-dark(#0b5d63,#5fc1c8);--field:light-dark(#e6f1f1,#12272a);--rule:light-dark(#d5dcdd,#2a3a3d);--warn:light-dark(#fff4e0,#2b2214)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libre Caslon Text',Georgia,serif;overflow-x:clip}
+main{max-width:48rem;margin:0 auto;padding:1rem 1.2rem 4rem}main.wide{max-width:76rem}
+a{color:var(--ac)}code{font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;line-height:1.2}h1{font-size:1.9rem;margin:1.4rem 0 .4rem}
+section.level1>h1{font-size:1.45rem;margin:2.4rem 0 .5rem;border-top:1px solid var(--rule);padding-top:1rem}
+section.level2>h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+.secno{color:var(--ac);margin-right:.2em}
+.ttl .meta,.how,.cov{font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--mut)}
+.lede{font-size:1.15rem}
+.abstract{background:var(--field);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}.abstract p{display:inline}
+.errata{border:1px solid #d9a63a;background:var(--warn);padding:.5em 1em;border-radius:6px;margin:1em 0;font:15px/1.5 Inter,system-ui,sans-serif}.errata summary{cursor:pointer}
+.down{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:13px/1.5 Inter,system-ui,sans-serif;background:var(--field);border-radius:6px;padding:.45rem .7rem;margin:.2rem 0 1rem}
+.down b{color:var(--ac);font-weight:600;margin-right:.2rem}
+a.tag{font:600 .8em Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+a.exl{font:600 11px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;margin-left:.3em}
+a.flag{font:600 12px Inter,system-ui,sans-serif;color:#9a5b00;text-decoration:none;white-space:nowrap;background:var(--warn);border-radius:3px;padding:0 .3em}
+:target{scroll-margin-top:1rem}section:target>h1,section:target>h2,tr:target{background:var(--field)}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Inter,system-ui,sans-serif;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
+tr.g th{font:400 1.1rem 'Libre Caslon Text',Georgia,serif;color:var(--ac);padding-top:1.2rem}
+caption{caption-side:top;text-align:left;color:var(--mut);padding-bottom:.4rem}
+.scroll{overflow-x:auto}figure{margin:1.5rem 0}figure img{max-width:100%;height:auto;background:#fff}figcaption{font-size:.9em;color:var(--mut)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+#refs{font-size:.9em}.mut{color:var(--mut);font-size:.9em}
+.levels li{margin:.5em 0}
+.bars{font:14px/1.3 Inter,system-ui,sans-serif;margin:1rem 0}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr) 5.5rem;gap:.2rem .7rem;align-items:center;padding:.25rem 0}
+.bl{font-weight:600}.bt{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--rule) calc(20% - 1px) 20%);height:14px;border-radius:2px}
+.bf{display:block;height:14px;background:var(--ac);border-radius:0 4px 4px 0}.bv{text-align:right;font-variant-numeric:tabular-nums}
+.bn{grid-column:2/4;color:var(--mut);font-size:12.5px}
+.recip svg{width:100%;max-width:640px;height:auto}.recip .box{fill:var(--field);stroke:var(--rule)}.recip .box.acc{stroke:var(--ac);stroke-width:2}
+.recip text{fill:var(--ink)}.recip .sm{font-size:12px;fill:var(--mut)}.recip .ln{fill:none;stroke:var(--ac);stroke-width:2}
+.codemap td:first-child{white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:7rem minmax(0,1fr) 4.5rem}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack tr.g{display:block}}
+footer{color:var(--mut);font:13px Inter,system-ui,sans-serif;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+.bridge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule,#d5dcdd);background:var(--bg,#fff);font:14px/1.35 Inter,system-ui,sans-serif}
+.bridge a{display:block;padding:.55rem .8rem;text-decoration:none;color:inherit;border-right:1px solid var(--rule,#d5dcdd)}
+.bridge a:last-child{border-right:0}.bridge a.here{background:var(--field,#e6f1f1)}
+.bridge b{display:block;color:var(--ac,#0b5d63);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){.bridge{grid-template-columns:repeat(3,minmax(0,1fr))}.bridge span{display:none}.bridge a{padding:.45rem .5rem;border-bottom:1px solid var(--rule,#d5dcdd)}}
+html,body{max-width:100%;overflow-x:hidden}img,svg,video{max-width:100%;height:auto}
+main,article,section,p,li,td{overflow-wrap:anywhere}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+table{max-width:100%}
+.eqcode{display:block;margin:-.2em 0 .9em;text-align:right;font:12.5px/1.5 Inter,system-ui,sans-serif;color:#5b6b6d}
+.eqcode a{white-space:nowrap}.eqcode code{font-size:11.5px}
+a.equp{font:12px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:.3em}</style></head>
+<body><nav class="bridge" aria-label="Levels: paper, supplement, explainer, code"><a href="index.html" class="here" aria-current="page"><b>Home</b><span>four levels, linked both ways</span></a><a href="manuscript.html"><b>Paper</b><span>Preprints.org v2, as a web page</span></a><a href="supplement.html"><b>Supplement</b><span>each step and its code</span></a><a href="explainer.html"><b>Explainer</b><span>three reading levels</span></a><a href="code.html"><b>Code map</b><span>each file, up to the paper</span></a></nav>
+<main>
+<header class="ttl">
+<h1>Recovery of the gravitational and particle sectors in Dynamic Theory</h1>
+<p class="lede">One piece of work at four levels: the paper, its Supplementary Materials, an Explainer, and the code. Each level summarises the one below it, and every link runs both ways: down, from a statement to everything that backs it (one to many), and up, from a check to the sentence it supports (many to one).</p>
+</header>
+<ul class="levels">
+<li><a href="manuscript.html"><b>The paper</b></a> (Preprints.org v2, <a href="https://doi.org/10.20944/preprints202611.0932.v2">doi:10.20944/preprints202611.0932.v2</a>), as a web page: the argument, without code. Under every heading, links lead down to the Explainer cards, the Supplement’s steps and the code; each known correction is flagged ⚑ where it applies.</li>
+<li><a href="supplement.html"><b>Supplementary Materials</b></a> (v2): each step of the <a class="nt" href="explainer.html#k-recovery" title="The theory reduces exactly to the equations of an established theory under stated conditions, adding nothing and losing nothing.">recovery</a> with its <a class="nt" href="explainer.html#k-code-and-step-tags" title="Short labels connect steps to checks, while a release tag identifies a particular version of the repository.">tag</a> (L, F, G, S, P), and a code index. Tags lead down to the code map; headings lead up to the paper; <i>explained ↗</i> opens the card.</li>
+<li><a href="explainer.html"><b>Explainer</b></a>: seven pages, each a verdict and a few cards at three reading levels (Everyday, Physics, Code). Each card links down to the <a class="wk" href="https://en.wikipedia.org/wiki/Theorem" title="In mathematics, a statement that has been proven. (Wikipedia: Theorem)" target="_blank" rel="noopener">theorem</a> or <a class="wk" href="https://en.wikipedia.org/wiki/Assertion_(software_development)" title="Statement that a predicate is always true at that point in code execution. (Wikipedia: Assertion)" target="_blank" rel="noopener">assertion</a> behind it and up (↑) to its paragraph of the paper and step of the Supplement; dotted words open Wikipedia, and a Concepts list gathers them. It opens with the <a href="explainer.html#corrections">20 known corrections</a> the checking found.</li>
+<li><a href="code.html"><b>Code map</b></a>: every file at tag v1.1-cpc, grouped by tag, read upwards: Supplement step, Explainer card, paper section. The <a href="https://github.com/dsteele3141/Dynamic-Theory-GR-SM/tree/v1.1-cpc">repository</a> itself: <a class="wk" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)" title="A program that checks every step of a proof from stated definitions and assumptions. (Wikipedia: Lean (proof assistant))" target="_blank" rel="noopener">Lean</a> 4 + <a class="nt" href="explainer.html#k-mathlib" title="This library supplies mathematical definitions and proved results for Lean.">Mathlib</a> + <a class="nt" href="explainer.html#k-physlib" title="This Lean library supplies formal definitions and results from physics.">Physlib</a>, and <a class="wk" href="https://en.wikipedia.org/wiki/SageMath" title="Open-source computer algebra; the scripts stop if any assertion fails. (Wikipedia: SageMath)" target="_blank" rel="noopener">SageMath</a>.</li>
+</ul>
+
+<h2 id="compression">Compression: what each level keeps</h2>
+<p>Going up the levels, the working is dropped and the claims are kept. Counted in <b>checkable units</b>, every step compresses: 745 SageMath assertions and 147 Lean theorems in the code become 34 tagged steps in the Supplement, which the paper sets in an argument; the Explainer restates them as 30 cards and seven verdicts, and the abstract as one paragraph.</p>
+<p>Counted in <b>words</b>, the ladder is not <a class="wk" href="https://en.wikipedia.org/wiki/Monotonic_function" title="Order-preserving mathematical function. (Wikipedia: Monotone)" target="_blank" rel="noopener">monotone</a>, and that is informative. The Supplement is shorter than the paper: it states each step tersely and points at its code, while the paper spends its words on motivation, context and the argument that joins the steps. So the Supplement is the densest level, the paper the most explained, and the Explainer’s cards sit between the paper and its abstract. The bars use a <a class="wk" href="https://en.wikipedia.org/wiki/Logarithmic_scale" title="Measurement scale based on orders of magnitude. (Wikipedia: Logarithmic scale)" target="_blank" rel="noopener">logarithmic scale</a>; each grid step is a factor of ten.</p>
+<div class="bars" role="img" aria-label="Size of each level in words, logarithmic scale">
+<div class="bar" title="Code: 110,640 words"><span class="bl">Code</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">110,640</span><span class="bn">81 files, 13,484 lines: Lean statements and proofs, SageMath checks</span></div>
+<div class="bar" title="Supplement: 9,935 words"><span class="bl">Supplement</span><span class="bt"><span class="bf" style="width:79.2%"></span></span><span class="bv">9,935</span><span class="bn">each step with its tag and the code that checks it</span></div>
+<div class="bar" title="Paper: 15,222 words"><span class="bl">Paper</span><span class="bt"><span class="bf" style="width:82.9%"></span></span><span class="bv">15,222</span><span class="bn">the argument, with references</span></div>
+<div class="bar" title="Explainer cards: 2,443 words"><span class="bl">Explainer cards</span><span class="bt"><span class="bf" style="width:67.2%"></span></span><span class="bv">2,443</span><span class="bn">Physics level: seven verdicts and their cards</span></div>
+<div class="bar" title="Explainer verdicts: 435 words"><span class="bl">Explainer verdicts</span><span class="bt"><span class="bf" style="width:52.3%"></span></span><span class="bv">435</span><span class="bn">one paragraph per page</span></div>
+<div class="bar" title="Abstract: 224 words"><span class="bl">Abstract</span><span class="bt"><span class="bf" style="width:46.6%"></span></span><span class="bv">224</span><span class="bn"></span></div>
+<div class="bar" title="Title: 10 words"><span class="bl">Title</span><span class="bt"><span class="bf" style="width:19.8%"></span></span><span class="bv">10</span><span class="bn"></span></div>
+</div>
+<details class="tv"><summary>As a table, by section</summary>
+<div class="scroll"><table class="stack"><thead><tr><th>Paper section</th><th>Code (tokens)</th><th>Supplement (words)</th><th>Paper (words)</th><th>Explainer, Physics level (words)</th><th>Code ÷ paper</th></tr></thead>
+<tbody><tr><td><a href="manuscript.html#sec:framework">§2 framework</a></td><td>34,646</td><td>2,103</td><td>1,601</td><td>782</td><td>22×</td></tr><tr><td><a href="manuscript.html#sec:gr">§3 gravity</a></td><td>34,371</td><td>1,651</td><td>4,055</td><td>349</td><td>8×</td></tr><tr><td><a href="manuscript.html#sec:sm">§4 particles</a></td><td>25,220</td><td>2,244</td><td>3,909</td><td>338</td><td>6×</td></tr><tr><td><a href="manuscript.html#sec:predictions">§6 predictions</a></td><td>14,496</td><td>1,530</td><td>2,720</td><td>328</td><td>5×</td></tr></tbody></table></div></details>
+<p>Compression is only useful if it can be undone. Going down a level is decompression: a sentence should expand into the Supplement’s step and then into code that checks it. The Explainer tests this directly. Each card’s sentence was handed to an independent program that had not seen the code, which expanded it into its own Lean or SageMath. Where its version and ours agree, the compression held; where they disagreed, the sentence was wrong or incomplete. That is how most of the 20 known corrections were found.</p>
+
+<h2>Reciprocal links</h2>
+<div class="recip">
+<svg viewBox="0 0 640 250" role="img" aria-label="Four levels, paper, supplement, explainer and code map, with links down and up between each pair">
+<g font-family="Inter,system-ui,sans-serif" font-size="14">
+<rect x="20" y="10" width="190" height="44" rx="6" class="box"/><text x="115" y="37" text-anchor="middle">Paper: a section</text>
+<rect x="20" y="100" width="190" height="44" rx="6" class="box"/><text x="115" y="127" text-anchor="middle">Supplement: a step [G2]</text>
+<rect x="20" y="190" width="190" height="44" rx="6" class="box"/><text x="115" y="217" text-anchor="middle">Code map: G2 → 3 files</text>
+<rect x="420" y="100" width="200" height="44" rx="6" class="box acc"/><text x="520" y="127" text-anchor="middle">Explainer: a card</text>
+<path d="M95 54 V100 M135 100 V54" class="ln"/><path d="M95 144 V190 M135 190 V144" class="ln"/>
+<text x="88" y="81" text-anchor="end" class="sm">down ↓</text><text x="142" y="81" class="sm">↑ up</text>
+<text x="88" y="171" text-anchor="end" class="sm">down ↓</text><text x="142" y="171" class="sm">↑ up</text>
+<path d="M210 32 C330 32 400 80 440 100" class="ln"/><path d="M210 122 H420" class="ln"/><path d="M210 212 C330 212 400 164 440 144" class="ln"/>
+<text x="315" y="114" class="sm" text-anchor="middle">down ↓ and ↑ up, to each level</text>
+</g></svg>
+<p>Every pair of levels is linked in both directions, so a reader can start anywhere. A physicist can start from a sentence of the paper and go down to the check; a reader who finds a Lean theorem or a <a class="wk" href="https://en.wikipedia.org/wiki/Scripting_language" title="Programming language for automation scripts. (Wikipedia: Script)" target="_blank" rel="noopener">script</a> can go up to the claim it supports, and to an explanation of it at the level they want. The links are generated from one map (each card’s tags and sections), so the down links and the up links cannot disagree. The finest grain is the equation: each of the paper’s 25 numbered equations links down to the lines of code that check it, and the code map and the Explainer cards link back up to it. The map is checked when the site is built: a line that moves, or a step tag that no longer holds the file, stops the build.</p>
+</div>
+
+<h2>Coverage</h2>
+<p class="cov">34 of 34 step tags in v2’s Supplement have an Explainer card. The <a class="wk" href="https://en.wikipedia.org/wiki/Hydrogen_atom" title="Atom of the element hydrogen. (Wikipedia: Hydrogen spectrum)" target="_blank" rel="noopener">hydrogen</a> example (H1–H3) belongs to the later <a class="nt" href="explainer.html#k-cpc" title="The later version of this work, prepared for the journal Computer Physics Communications; it adds a hydrogen example to the code.">CPC</a> version, not to v2, and is listed in the code map only.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Paper</th><th>Supplement</th><th>Explainer pages</th><th>Code tags</th></tr></thead><tbody><tr><td><a href="manuscript.html#thermodynamic-foundations">§2.1</a></td><td><a href="supplement.html#sec:thermo">S2.1</a></td><td><a href="explainer.html#foundations">1 Foundations</a></td><td><a class="tag ex" href="code.html#L1">L1</a> <a class="tag ex" href="code.html#L2">L2</a> <a class="tag ex" href="code.html#L3">L3</a> <a class="tag ex" href="code.html#L4">L4</a> <a class="tag ex" href="code.html#L5">L5</a> <a class="tag ex" href="code.html#L6">L6</a></td></tr><tr><td><a href="manuscript.html#sec:manifold">§2.2</a> <a href="manuscript.html#sec:com">§2.3</a> <a href="manuscript.html#sec:gr:surface">§3.2</a> <a href="manuscript.html#sec:gr:g44">§3.3</a> <a href="manuscript.html#sec:sm:dirac">§4.1</a> <a href="manuscript.html#sec:sm:chirality">§4.2</a></td><td><a href="supplement.html#sec:fived">S2.2</a></td><td><a href="explainer.html#mass-axis">2 Mass axis</a> · <a href="explainer.html#particles">4 Particles</a> · <a href="explainer.html#gravity">3 Gravity</a></td><td><a class="tag ex" href="code.html#F1">F1</a> <a class="tag ex" href="code.html#F2">F2</a> <a class="tag ex" href="code.html#F3">F3</a> <a class="tag ex" href="code.html#F4">F4</a> <a class="tag ex" href="code.html#F5">F5</a> <a class="tag ex" href="code.html#F6">F6</a></td></tr><tr><td><a href="manuscript.html#sec:gr:action">§3.1</a> <a href="manuscript.html#sec:gr:surface">§3.2</a> <a href="manuscript.html#sec:gr:g44">§3.3</a> <a href="manuscript.html#sec:gr:motion">§3.4</a> <a href="manuscript.html#sec:gr:source">§3.5</a> <a href="manuscript.html#sec:gr:waves">§3.6</a> <a href="manuscript.html#sec:gr:domain">§3.7</a></td><td><a href="supplement.html#sec:gr">S3</a></td><td><a href="explainer.html#gravity">3 Gravity</a></td><td><a class="tag ex" href="code.html#G1">G1</a> <a class="tag ex" href="code.html#G2">G2</a> <a class="tag ex" href="code.html#G3">G3</a> <a class="tag ex" href="code.html#G4">G4</a> <a class="tag ex" href="code.html#G5">G5</a> <a class="tag ex" href="code.html#G6">G6</a> <a class="tag ex" href="code.html#G7">G7</a> <a class="tag ex" href="code.html#G8">G8</a></td></tr><tr><td><a href="manuscript.html#sec:sm:dirac">§4.1</a> <a href="manuscript.html#sec:sm:chirality">§4.2</a> <a href="manuscript.html#sec:sm:va">§4.3</a> <a href="manuscript.html#sec:sm:su2">§4.4</a> <a href="manuscript.html#sec:sm:adopted">§4.5</a> <a href="manuscript.html#sec:sm:colour">§4.6</a> <a href="manuscript.html#sec:sm:neutrino">§4.7</a></td><td><a href="supplement.html#sec:sm">S4</a></td><td><a href="explainer.html#particles">4 Particles</a> · <a href="explainer.html#data">5 Data</a></td><td><a class="tag ex" href="code.html#S1">S1</a> <a class="tag ex" href="code.html#S2">S2</a> <a class="tag ex" href="code.html#S3">S3</a> <a class="tag ex" href="code.html#S4">S4</a> <a class="tag ex" href="code.html#S5">S5</a> <a class="tag ex" href="code.html#S6">S6</a> <a class="tag ex" href="code.html#S7">S7</a> <a class="tag ex" href="code.html#S8">S8</a></td></tr><tr><td><a href="manuscript.html#sec:gr:domain">§3.7</a> <a href="manuscript.html#sec:pred:charge">§6.1</a> <a href="manuscript.html#sec:pred:partners">§6.2</a> <a href="manuscript.html#sec:pred:blackett">§6.3</a> <a href="manuscript.html#sec:pred:u4">§6.4</a> <a href="manuscript.html#sec:pred:lambda">§6.5</a> <a href="manuscript.html#sec:pred:hbar">§6.6</a></td><td><a href="supplement.html#sec:pred">S5</a></td><td><a href="explainer.html#predictions">6 Predictions</a></td><td><a class="tag ex" href="code.html#P1">P1</a> <a class="tag ex" href="code.html#P2">P2</a> <a class="tag ex" href="code.html#P3">P3</a> <a class="tag ex" href="code.html#P4">P4</a> <a class="tag ex" href="code.html#P5">P5</a> <a class="tag ex" href="code.html#P6">P6</a></td></tr></tbody></table></div>
+
+<h2>Wikipedia and concepts</h2>
+<p>The Explainer links 299 distinct Wikipedia articles from the words in its cards (dotted underline). Its <a href="explainer.html#concepts">Concepts</a> list gives each in plain words with the cards that use it, and <a href="explainer.html#symbols"><a class="nt" href="explainer.html#k-dynamic-theory" title="The proposed theory builds a five-dimensional geometry from thermodynamics and uses mass per reference volume to locate matter along its fifth direction.">DT</a>’s own symbols</a> covers the quantities no encyclopaedia has, including two letters (φ and λ) that v2 uses twice.</p>
+
+<footer>© 2026 Douglas Steele. Text CC BY 4.0. Built 14 December 2026 from the v2 LaTeX sources and the code at tag v1.1-cpc; the PDFs of Preprints.org v2 (<a href="https://doi.org/10.20944/preprints202611.0932.v2">doi:10.20944/preprints202611.0932.v2</a>) are the version of record.</footer>
+</main></body></html>

@@ -4,6 +4,13 @@ Code accompanying the paper *Recovery of the Gravitational and Particle Sectors 
 D. Steele, Preprints.org (2026), https://doi.org/10.20944/preprints202611.0932.v2.
 It contains only the derivations and checks that the paper relies on.
 
+**Web pages** (`webpages/`, served at
+<https://dsteele3141.github.io/Dynamic-Theory-GR-SM/webpages/>): the paper (v2) and the
+Supplementary Materials as web pages, every equation linked to its code here (tag `v1.1-cpc`);
+a code map; and an Explainer that ties each step of the paper to the Supplementary Materials
+and the code, at three reading levels, with a list of known corrections to v2 at the top.
+Technical terms link to Wikipedia or to a short note. Generated; text CC BY 4.0.
+
 ## How to read this
 
 - `Layer1/` holds the thermodynamic foundations: the first law with the mechanical
